@@ -8,6 +8,8 @@ Sends an acme.sh certificate from a cloud host to one or more OpenMediaVault 8 N
 
 **No secrets belong in this repo.** Keys, tokens and settings stay in `/etc/certsync` on each machine.
 
+Run all commands as root.
+
 ## 1. Cloudflare
 
 Do this before the address goes live.
@@ -18,20 +20,18 @@ Do this before the address goes live.
 
 ## 2. Cloud host
 
-    git clone https://github.com/sebacn/omv-cert-sync.git /opt/omv-cert-sync
-    /opt/omv-cert-sync/cloud/install.sh
+    curl -fsSL https://raw.githubusercontent.com/sebacn/omv-cert-sync/main/cloud/install.sh | bash
     nginx -t && systemctl reload nginx
 
 Point the tunnel hostname `certs.example.com` to `http://localhost:8088`.
 
 ## 3. Each NAS
 
-    git clone https://github.com/sebacn/omv-cert-sync.git /opt/omv-cert-sync
-    /opt/omv-cert-sync/nas/install.sh
+    curl -fsSL https://raw.githubusercontent.com/sebacn/omv-cert-sync/main/nas/install.sh | bash
 
 1. Add the public key it prints to `/etc/certsync/recipients.txt` on the cloud host.
 2. Edit `/etc/certsync/config` and `/etc/certsync/curl.conf` on the NAS.
-3. Run `nas/install.sh` again to turn on the daily job.
+3. Run the same command again to turn on the daily job.
 
 ## 4. Connect acme.sh (cloud host)
 
@@ -56,10 +56,13 @@ Delete its key from `recipients.txt`, revoke its service token, and run `publish
 
 ## Update
 
-    git -C /opt/omv-cert-sync pull
-    /opt/omv-cert-sync/nas/install.sh      # or cloud/install.sh
+Run the same install command again. Your key and settings are kept.
 
-Your key and settings are kept.
+To install a fixed version instead of the latest `main`, set `REF` to a tag or commit:
+
+    curl -fsSL https://raw.githubusercontent.com/sebacn/omv-cert-sync/main/nas/install.sh | REF=v1.0.0 bash
+
+You can also clone the repo and run `nas/install.sh` or `cloud/install.sh` from there.
 
 ## Good to know
 
