@@ -1,0 +1,2 @@
+# Managed by omv-cert-sync
+30 4 * * * root /usr/local/sbin/fetch-cert.sh

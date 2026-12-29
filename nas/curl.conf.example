@@ -1,0 +1,2 @@
+header = "CF-Access-Client-Id: YOUR_ID"
+header = "CF-Access-Client-Secret: YOUR_SECRET"

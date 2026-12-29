@@ -1,0 +1,7 @@
+# Never commit keys, tokens or certificates
+*.key
+*.pem
+*.age
+config
+curl.conf
+recipients.txt

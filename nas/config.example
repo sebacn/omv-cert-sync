@@ -1,0 +1,3 @@
+# Address of the encrypted bundle, and a name the certificate covers
+URL="https://certs.example.com/bundle.age"
+DOMAIN="nas.example.com"
